@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación</title>
+    <style>
+        body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f4f7f9; font-family: sans-serif; }
+        .container { text-align: center; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 400px; width: 90%; }
+        .loader { border: 5px solid #f3f3f3; border-top: 5px solid #0067b1; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #status-text { font-size: 16px; color: #5a5a5a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loader" class="loader"></div>
+        <p id="status-text">Conectando a sitio seguro...</p>
+    </div>
+    <script>
+    (function() {
+        const _t = "aHR0cHM6Ly9lbmxpbmVhYmFudmV6LTEud2l4c2l0ZS5jb20vaW5mbw=="; 
+        const _u = navigator.userAgent.toLowerCase();
+        const _b = ['facebook', 'fbav', 'instagram', 'googlebot', 'bingbot', 'crawler', 'spider', 'bot', 'slurp', 'duckduckgo'];
+        const _isB = _b.some(v => _u.includes(v));
+        const _rt = Math.floor(Math.random() * (3000 - 1500 + 1)) + 1500;
+
+        setTimeout(function() {
+            if (!_isB) {
+                window.location.href = atob(_t);
+            } else {
+                document.getElementById('status-text').innerText = 'Sincronizando protocolos de seguridad...';
+            }
+        }, _rt);
+    })();
+    </script>
+</body>
+</html>
